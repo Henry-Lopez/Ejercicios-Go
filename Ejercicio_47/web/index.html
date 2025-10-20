@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 47: mTLS-Bound Token</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>🔒 Token Vinculado a mTLS (x5t#S256)</h1>
+
+<div class="steps-container">
+    <div class="step">
+        <h2>Paso 1: Generar Certificado y Hash</h2>
+        <button id="btn-get-hash">Simular Conexión TLS y Obtener Hash</button>
+        <p><strong>Hash del Certificado (x5t#S256):</strong></p>
+        <textarea id="cert-hash-output" readonly rows="2"></textarea>
+    </div>
+
+    <div class="step">
+        <h2>Paso 2: Solicitar Token Vinculado</h2>
+        <button id="btn-issue-token" disabled>Emitir Token con cnf.x5t#S256</button>
+        <p><strong>JWT (Contiene cnf.x5t#S256):</strong></p>
+        <textarea id="jwt-output" readonly rows="5"></textarea>
+    </div>
+
+    <div class="step verification-manual-step">
+        <h2>Paso 3: Verificación Manual y Pruebas</h2>
+
+        <p><strong>JWT para Verificar (Editable):</strong></p>
+        <textarea id="manual-jwt-input" rows="5"></textarea>
+
+        <p><strong>Hash de Conexión (Editable):</strong></p>
+        <textarea id="manual-hash-input" rows="2"></textarea>
+
+        <button id="btn-manual-verify" disabled style="background: linear-gradient(135deg, #0d9488 0%, #059669 100%); margin-top: 15px;">
+            Verificar Manualmente
+        </button>
+
+        <p style="margin-top: 15px; color: #1a4d7e; font-weight: bold;">
+            <small>Útil para probar tokens expirados o hashes falsos.</small>
+        </p>
+    </div>
+</div>
+
+<div class="result-container">
+    <h2>Resultado de la Verificación:</h2>
+    <div id="status-message" class="status-initial">Esperando inicio...</div>
+    <button id="btn-reset">Reiniciar Pruebas</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 46: Proof-of-Possession (PoP)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>🔑 Prueba de Posesión (PoP) Interactiva</h1>
+<p class="subtitle">Ejercicio 46: Demostración de cnf.jkt con Proof-of-Possession</p>
+
+<div class="info-box">
+    <p><strong>📋 Flujo del ejercicio:</strong></p>
+    <p>1️⃣ El cliente genera un par de claves RSA y calcula su JKT (thumbprint)</p>
+    <p>2️⃣ El servidor emite un JWT que incluye el JKT en el claim 'cnf'</p>
+    <p>3️⃣ El cliente debe firmar un reto (challenge) para demostrar posesión de la clave privada</p>
+    <p>4️⃣ El servidor verifica el JWT y la firma del reto → ✅ 200 OK o ❌ 401 Unauthorized</p>
+</div>
+
+<div class="steps-container">
+    <!-- PASO 1 -->
+    <div class="step">
+        <h2>Paso 1: Generar Claves y JKT</h2>
+        <button id="btn-init-keys">🔐 Iniciar Sesión / Generar Claves</button>
+        <p><strong>Client JKT (cnf):</strong></p>
+        <textarea id="jkt-output" readonly rows="2" placeholder="El JKT aparecerá aquí..."></textarea>
+    </div>
+
+    <!-- PASO 2 -->
+    <div class="step">
+        <h2>Paso 2: Solicitar JWT y Firmar Reto</h2>
+        <button id="btn-issue-token" disabled>📜 Obtener Token y Firmar Reto</button>
+        <p><strong>JWT (Contiene cnf.jkt):</strong></p>
+        <textarea id="jwt-output" readonly rows="5" placeholder="El JWT aparecerá aquí..."></textarea>
+    </div>
+
+    <!-- PASO 3: AUTOMÁTICO Y MANUAL COMBINADOS -->
+    <div class="step">
+        <h2>Paso 3: Verificación y Pruebas</h2>
+
+        <!-- SECCIÓN 3.1: AUTOMÁTICA -->
+        <h3>Automático (Usando valores generados):</h3>
+        <button id="btn-verify" disabled style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">✅ Verificar PoP (Caso Exitoso)</button>
+
+        <div class="test-section">
+            <h3>🧪 Pruebas de Fallo Automáticas (401):</h3>
+            <button id="btn-verify-invalid-sig" class="btn-test" disabled>❌ Test: Firma Corrupta</button>
+            <button id="btn-verify-wrong-challenge" class="btn-test" disabled>❌ Test: Challenge Incorrecto</button>
+            <button id="btn-verify-tampered-jwt" class="btn-test" disabled>❌ Test: JWT Manipulado</button>
+        </div>
+
+        <p><strong>Reto (Challenge Generado):</strong></p>
+        <textarea id="challenge-output" readonly rows="2" placeholder="El reto aparecerá aquí..."></textarea>
+
+        <p><strong>Firma del Reto (Proof Generada):</strong></p>
+        <textarea id="signature-output" readonly rows="3" placeholder="La firma aparecerá aquí..."></textarea>
+
+        <hr style="border-top: 1px solid #7e22ce; margin: 20px 0;">
+
+        <!-- SECCIÓN 3.2: MANUAL -->
+        <h3>Verificación Manual (Editable):</h3>
+
+        <p><strong>JWT para Verificar:</strong></p>
+        <textarea id="manual-jwt-input" rows="5"></textarea>
+
+        <p><strong>Reto (Challenge):</strong></p>
+        <textarea id="manual-challenge-input" rows="2"></textarea>
+
+        <p><strong>Firma del Reto (Proof):</strong></p>
+        <!-- AHORA SOLO LECTURA, COMO PEDISTE -->
+        <textarea id="manual-signature-input" rows="3" readonly></textarea>
+
+        <button id="btn-manual-verify" disabled style="background: linear-gradient(135deg, #0d9488 0%, #059669 100%); margin-top: 15px;">
+            Verificar Manualmente
+        </button>
+    </div>
+</div>
+
+<div class="result-container">
+    <h2>🎯 Resultado de la Verificación:</h2>
+    <div id="status-message" class="status-initial">⏳ Esperando inicio...</div>
+    <button id="btn-reset">🔄 Reiniciar Pruebas</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

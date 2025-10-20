@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Fondo con degradado frío (Aqua/Navy) */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f1c3a 0%, #1a4d7e 50%, #4a90e2 100%);
+    min-height: 100vh;
+    color: #e0e0e0;
+    padding: 20px;
+}
+
+h1 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 2.5rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.step {
+    /* Estilo Glassmorphism para las tarjetas de pasos */
+    background: rgba(255, 255, 255, 0.15); /* Fondo blanco semi-transparente */
+    backdrop-filter: blur(8px); /* Efecto de desenfoque de cristal */
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borde sutil */
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    transition: transform 0.3s ease;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.step h2 {
+    color: #4a90e2; /* Color principal */
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #1a4d7e;
+}
+
+.step p {
+    color: #d1d1d1;
+    margin: 10px 0 5px 0;
+    font-size: 14px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* BOTONES */
+/* ---------------------------------------------------------------------- */
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    /* Degradado azul vibrante */
+    background: linear-gradient(135deg, #4a90e2 0%, #1a4d7e 100%);
+    color: white;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px 0 rgba(74, 144, 226, 0.4);
+}
+
+button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1a4d7e 0%, #4a90e2 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 rgba(74, 144, 226, 0.6);
+}
+
+button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Botón de fallo (prueba) */
+.btn-test {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    font-size: 14px;
+    padding: 10px 15px;
+    margin: 5px 0;
+}
+
+.btn-test:hover:not(:disabled) {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+}
+
+/* ---------------------------------------------------------------------- */
+/* TEXTAREAS */
+/* ---------------------------------------------------------------------- */
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.5); /* Borde claro para contraste */
+    border-radius: 6px;
+    resize: none;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.9); /* Fondo casi blanco */
+    color: #333;
+    transition: border-color 0.3s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #4a90e2; /* Resaltado al enfocarse */
+}
+
+/* ---------------------------------------------------------------------- */
+/* RESULTADOS Y STATUS */
+/* ---------------------------------------------------------------------- */
+
+.result-container {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    margin: 30px auto;
+    max-width: 800px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.result-container h2 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+#status-message {
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.status-initial {
+    background-color: #e0f7fa; /* Azul muy claro */
+    color: #00838f;
+    border: 2px solid #00bcd4;
+}
+
+.status-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 2px solid #10b981;
+}
+
+.status-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #ef4444;
+}
+
+#btn-reset {
+    /* Degradado de reinicio (naranja/rojo) */
+    background: linear-gradient(135deg, #ff9800 0%, #f44336 100%);
+    max-width: 300px;
+    margin: 20px auto 0;
+}
+
+#btn-reset:hover {
+    background: linear-gradient(135deg, #f44336 0%, #ff9800 100%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .steps-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .step {
+        max-width: 100%;
+    }
+}

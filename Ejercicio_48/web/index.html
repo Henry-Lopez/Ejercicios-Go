@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 48 — Auditoría JWT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Auditoría JWT</h1>
+
+    <div class="two-col">
+        <!-- Formulario principal -->
+        <form id="auditForm">
+            <div class="field">
+                <label>jti <span class="hint">ID único del token</span></label>
+                <input type="text" placeholder="e.g. UUID o hash del token" name="jti" required>
+            </div>
+
+            <div class="field">
+                <label>sub <span class="hint">Usuario/Sujeto</span></label>
+                <input type="text" placeholder="e.g. user_01 / correo" name="sub" required>
+            </div>
+
+            <div class="field">
+                <label>iss <span class="hint">Emisor del token</span></label>
+                <input type="text" placeholder="e.g. auth.miapp.com" name="iss" required>
+            </div>
+
+            <div class="field">
+                <label>aud <span class="hint">Audiencia del token</span></label>
+                <input type="text" placeholder="e.g. web-client / admin" name="aud" required>
+            </div>
+
+            <div class="field">
+                <label>resultado <span class="hint">Éxito o fallo</span></label>
+                <select name="resultado" required>
+                    <option value="">Resultado...</option>
+                    <option value="éxito">Éxito</option>
+                    <option value="fallo">Fallo</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>causa <span class="hint">Motivo</span></label>
+                <input type="text" placeholder="e.g. expirado, firma inválida, sin permisos" name="causa" required>
+            </div>
+
+            <button type="submit">Registrar</button>
+        </form>
+
+        <!-- Panel de ayuda -->
+        <aside class="help-card">
+            <h3>📘 Guía de campos</h3>
+            <ul class="help-list">
+                <li><span class="key">jti:</span> Identificador único del token <code>UUID</code>.</li>
+                <li><span class="key">sub:</span> Usuario o sujeto al que pertenece el token.</li>
+                <li><span class="key">iss:</span> Emisor del token (servidor o servicio que lo firma).</li>
+                <li><span class="key">aud:</span> Audiencia o aplicación destino del token.</li>
+                <li><span class="key">resultado:</span> Estado del proceso (<span class="ok">éxito</span> / <span class="fail">fallo</span>).</li>
+                <li><span class="key">causa:</span> Motivo o error asociado al resultado.</li>
+            </ul>
+            <p class="tip">💡 Consejo: usa datos realistas — como <code>auth.miapp.com</code> o <code>user_123</code>.</p>
+        </aside>
+    </div>
+
+    <div id="msg"></div>
+
+    <h2>📜 Logs Registrados</h2>
+    <table id="logsTable">
+        <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>JTI</th>
+            <th>SUB</th>
+            <th>ISS</th>
+            <th>AUD</th>
+            <th>Resultado</th>
+            <th>Causa</th>
+        </tr>
+        </thead>
+        <tbody id="logsBody">
+        <tr><td colspan="7" style="text-align:center;">Cargando...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
